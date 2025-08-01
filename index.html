@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Letter for You</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- This imports the beautiful script font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- The main container for the first page -->
+    <div class="container index-container">
+        <h1 class="index-title">A Letter For You</h1>
+
+        <!-- This wrapper controls the animation state -->
+        <div class="page-wrapper" id="pageWrapper">
+
+            <!-- The letter starts hidden underneath the envelope -->
+            <div class="letter">
+                <div class="text">
+                    <strong>For My Dearest Wife,</strong>
+                    <p>
+                        Kata kata punn tak bisa mendeskripsikann betapa berartii kamuu bagi aku, sejak kamu muncul di hidup ku, kamu bisa buat aku penuh kesenangan dan cinta kepada kamuu, hmm sekarang pencet tuh gambar hatinya buat liat selanjutnyah
+                    </p>
+                </div>
+<div class="heart" onclick="location.href='love.html'"></div>
+            </div>
+
+            <!-- The envelope sits on top and is what you click -->
+            <div class="envelope">
+                <div class="flap"></div>
+            </div>
+
+        </div>
+        <p class="instructions">Click the envelope to see your message!</p>
+    </div>
+
+    <!-- The script adds the 'open' class on click and adds background hearts -->
+    <script src="script.js"></script>
+    <script>
+        // Specific JS for this page's animation
+        document.getElementById('pageWrapper').addEventListener('click', function() {
+            this.classList.add('open');
+            document.querySelector('.instructions').style.display = 'none';
+        });
+    </script>
+</body>
+</html>

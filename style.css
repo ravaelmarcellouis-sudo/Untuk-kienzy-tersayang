@@ -1,0 +1,530 @@
+/* --- Basic Page Setup --- */
+body {
+    font-family: 'Georgia', serif; background-color: #fce4ec; color: #333; margin: 0; padding: 20px;
+    display: flex; justify-content: center; align-items: center; min-height: 100vh;
+}
+.container {
+    max-width: 800px;
+    margin: auto;
+    background: #fff;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.1);
+    text-align: center;
+    position: relative; /* Add this line */
+    z-index: 2;         /* Add this line */
+}
+
+/* --- THE NEW FLY-AWAY ANIMATION --- */
+
+/* This wrapper holds both the envelope and letter in the same space */
+.page-wrapper {
+    position: relative;
+    width: 320px;
+    height: 450px; /* Taller to accommodate the letter */
+    margin: 30px auto;
+    cursor: pointer;
+}
+
+/* The Envelope sits on top */
+/* --- ADD THIS NEW, REALISTIC ENVELOPE CODE --- */
+
+.envelope {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 320px;
+    height: 220px;
+    background-color: #f06292; /* The back of the envelope */
+    border-radius: 10px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+    z-index: 2;
+    transition: transform 0.8s ease-in-out, opacity 0.5s 0.3s ease-out;
+}
+
+/* This is the triangular TOP FLAP */
+.envelope::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 60%; /* Adjust height of the flap */
+    background: #ec407a; /* A darker shade for the flap */
+    border-radius: 10px 10px 0 0;
+    /* Create the triangle shape */
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+
+/* This creates the illusion of the FRONT of the envelope */
+.envelope::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #f06292;
+    border-radius: 10px;
+    /* This creates the 'V' shape where the flaps meet */
+    clip-path: polygon(0 60%, 50% 100%, 100% 60%, 100% 100%, 0 100%);
+}
+
+/* The Letter starts hidden underneath */
+.letter {
+    position: absolute;
+    top: 50px; /* Center it vertically */
+    left: 10px;
+    width: 300px;
+    height: 400px;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 0 30px rgba(0,0,0,0.15);
+    padding: 30px;
+    box-sizing: border-box;
+    /* --- Hiding & Timing --- */
+    opacity: 0; /* START HIDDEN */
+    transform: scale(0.8);
+    transition: transform 0.7s 0.6s ease-out, opacity 0.7s 0.6s ease-out;
+    z-index: 1; /* Sits behind the envelope */
+}
+.letter strong { color: #e91e63; font-size: 1.2em; }
+.letter p { line-height: 1.6; }
+
+/* The Heart, now positioned relative to the letter */
+.heart {
+    position: absolute; /* Relative to the .letter div */
+    bottom: 20px;
+    right: 20px;
+    width: 50px;
+    height: 50px;
+    background-color: #e91e63;
+    transform: rotate(45deg) scale(0); /* Start scaled to 0 */
+    transition: transform 0.5s 1.2s ease-out; /* Appears last */
+}
+.heart:before, .heart:after { content: ''; position: absolute; width: 50px; height: 50px; background-color: inherit; border-radius: 50%; }
+.heart:before { top: -25px; left: 0; }
+.heart:after { top: 0; left: -25px; }
+
+/* --- TRIGGER ANIMATIONS ON CLICK --- */
+.page-wrapper.open .envelope {
+    /* Fly up and away */
+    transform: translateY(-120vh) rotate(-25deg);
+    opacity: 0;
+}
+.page-wrapper.open .letter {
+    /* Appear and grow to full size */
+    opacity: 1;
+    transform: scale(1);
+}
+.page-wrapper.open .heart {
+    /* Grow into view */
+    transform: rotate(45deg) scale(1);
+}
+
+.page-wrapper.open ~ .instructions {
+    opacity: 0; /* Hide instructions text after click */
+}
+.instructions { margin-top: 20px; font-style: italic; color: #666; transition: opacity 0.3s; }
+
+/* -- Styles for other pages (unchanged) -- */
+h1 { color: #e91e63; }
+.love-list { list-style: none; padding: 0; }
+.love-list li { background: #fce4ec; margin: 10px 0; padding: 15px; border-radius: 5px; }
+.gallery img { max-width: 50%; height: auto; border-radius: 8px; margin-top: 20px; }
+.story { text-align: left; line-height: 1.6; }
+.nav-link { display: inline-block; margin-top: 20px; padding: 10px 20px; background: #e91e63; color: #fff; text-decoration: none; border-radius: 5px; transition: background 0.3s ease; }
+.nav-link:hover { background: #c2185b; }
+.celebration-container { background: #ffcdd2; }
+.celebration-title { font-size: 2.5em; color: #c2185b; margin-bottom: 20px; }
+.celebration-text { font-size: 1.2em; color: #333; }
+.final-heart { font-size: 4em; color: #e91e63; margin-top: 20px; animation: beat 1s infinite; }
+@keyframes beat { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+/* --- AESTHETIC STYLES FOR THE LOVE PAGE --- */
+
+.love-container {
+    background: #fff5f7; /* A very soft pink background for the container */
+}
+
+/* Style for the beautiful new title */
+.love-title {
+    font-family: 'Dancing Script', cursive; /* Use the imported cursive font */
+    font-size: 3.5em; /* Make the title large and impactful */
+    color: #c2185b; /* A deep, romantic pink */
+    margin-bottom: 40px;
+}
+
+/* This creates the responsive grid for the cards */
+.love-grid {
+    display: grid;
+    /* This automatically fits cards and wraps them on smaller screens */
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px; /* The space between the cards */
+    margin-bottom: 40px;
+}
+
+/* Styling for each individual card */
+.love-card {
+    background: #ffffff;
+    border-radius: 10px;
+    padding: 25px;
+    text-align: center;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    /* Animation for the cards fading in */
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeInUp 0.6s ease-out forwards;
+}
+
+/* This adds a delay to the animation for each card */
+.love-card:nth-child(1) { animation-delay: 0.1s; }
+.love-card:nth-child(2) { animation-delay: 0.2s; }
+.love-card:nth-child(3) { animation-delay: 0.3s; }
+.love-card:nth-child(4) { animation-delay: 0.4s; }
+.love-card:nth-child(5) { animation-delay: 0.5s; }
+.love-card:nth-child(6) { animation-delay: 0.6s; }
+/* Add more lines here if you have more than 6 cards */
+
+/* The fade-up animation */
+@keyframes fadeInUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* A subtle hover effect for the cards */
+.love-card:hover {
+    transform: translateY(-5px);
+    transition: transform 0.3s ease;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+}
+
+/* Styling for the icon/emoji on the card */
+.love-card .card-icon {
+    font-size: 2.5em; /* Make the emoji bigger */
+    margin-bottom: 15px;
+}
+
+.love-card p {
+    font-family: 'Georgia', serif;
+    font-size: 1.1em;
+    line-height: 1.6;
+    color: #444;
+}
+/* --- AESTHETIC STYLES FOR THE GALLERY PAGE --- */
+
+/* This turns the page background into a soft gradient */
+.gallery-container {
+    /* The background and z-index are now handled globally */
+}
+
+/* New title style for the gallery page */
+.gallery-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: 3.5em;
+    color: #c2185b;
+}
+
+/* The Polaroid Frame styling */
+.polaroid-frame {
+    background: #fff;
+    padding: 15px 15px 70px 15px; /* Top, Sides, Bottom padding */
+    border-radius: 4px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    margin: 40px auto;
+    width: fit-content; /* Frame adjusts to image size */
+    position: relative; /* Needed for positioning the caption */
+    transform: rotate(-3deg); /* A slight, playful tilt */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* A nice hover effect for the Polaroid */
+.polaroid-frame:hover {
+    transform: rotate(0deg) scale(1.05); /* Straightens out and grows */
+    box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+}
+
+.polaroid-frame img {
+    max-width: 300px; /* Set a max width for your image */
+    display: block; /* Removes extra space below the image */
+}
+
+/* The handwritten-style caption */
+.caption {
+    position: absolute;
+    bottom: 15px; /* Position at the bottom of the frame */
+    left: 15px;
+    right: 15px;
+    text-align: center;
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.8em;
+    color: #555;
+}
+
+/* --- ANIMATED FLOATING HEARTS BACKGROUND --- */
+
+.floating-hearts {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: 1; /* Sits behind the main container */
+}
+
+.floating-hearts span {
+    position: absolute;
+    bottom: -50px; /* Start below the screen */
+    background-color: rgba(255, 182, 193, 0.4); /* Light, semi-transparent pink */
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    /* Create heart shape from a square */
+    clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+    animation: floatUp 10s infinite linear;
+}
+
+/* Distribute hearts across the screen and vary their properties */
+.floating-hearts span:nth-child(1) { left: 10%; animation-duration: 13s; animation-delay: 0s; transform: scale(0.6); }
+.floating-hearts span:nth-child(2) { left: 20%; animation-duration: 9s; animation-delay: 1s; transform: scale(1.0); }
+.floating-hearts span:nth-child(3) { left: 35%; animation-duration: 15s; animation-delay: 3s; transform: scale(0.8); }
+.floating-hearts span:nth-child(4) { left: 50%; animation-duration: 8s; animation-delay: 0s; transform: scale(0.5); }
+.floating-hearts span:nth-child(5) { left: 65%; animation-duration: 12s; animation-delay: 2s; transform: scale(0.9); }
+.floating-hearts span:nth-child(6) { left: 80%; animation-duration: 10s; animation-delay: 4s; transform: scale(1.1); }
+.floating-hearts span:nth-child(7) { left: 90%; animation-duration: 7s; animation-delay: 1s; transform: scale(0.7); }
+
+/* The animation that makes hearts float up */
+@keyframes floatUp {
+    to {
+        bottom: 105vh; /* Move to just above the screen */
+        transform: rotate(360deg);
+        opacity: 0;
+    }
+}
+/* --- AESTHETIC STYLES FOR THE FINAL PAGE --- */
+
+.final-page-container {
+    /* A beautiful radial gradient background */
+    background: radial-gradient(circle, #fff5f7 0%, #ffdde1 100%);
+    overflow: hidden; /* This contains the confetti */
+    padding-top: 80px;
+    padding-bottom: 80px;
+}
+
+/* Animate the title appearing */
+.final-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: 4.5em;
+    color: #b71c1c; /* A deeper, richer red */
+    text-shadow: 2px 2px 10px rgba(0,0,0,0.1);
+    opacity: 0;
+    transform: scale(0.9);
+    animation: fadeInGrow 1s ease-out 0.5s forwards;
+}
+
+/* Animate the subtitle appearing after the title */
+.final-subtitle {
+    font-size: 1.5em;
+    color: #555;
+    font-style: italic;
+    margin-top: -10px;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeInSlide 1s ease-out 1.2s forwards;
+}
+
+.final-link {
+    margin-top: 50px;
+    transform: scale(0);
+    animation: fadeInGrow 0.8s ease-out 2s forwards;
+}
+
+@keyframes fadeInGrow {
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+@keyframes fadeInSlide {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* --- CONFETTI ANIMATION --- */
+.confetti-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: 0; /* Sits behind the text content */
+}
+
+.confetti-piece {
+    position: absolute;
+    top: -20px; /* Start above the container */
+    width: 10px;
+    height: 15px;
+    border-radius: 2px;
+    animation: fallAndSpin 8s infinite linear;
+}
+
+/* Create variation in the confetti pieces */
+.confetti-piece:nth-child(5n + 1) { background-color: #ff8a80; /* Light Red */ }
+.confetti-piece:nth-child(5n + 2) { background-color: #ffd180; /* Light Orange */ }
+.confetti-piece:nth-child(5n + 3) { background-color: #ffffff; border: 1px solid #ddd; }
+.confetti-piece:nth-child(5n + 4) { background-color: #cf94da; /* Light Purple */ }
+.conf-piece:nth-child(5n + 5) { background-color: #80d8ff; /* Light Blue */ }
+
+/* Distribute them horizontally and vary their animation */
+.confetti-piece:nth-child(odd) { animation-duration: 6s; }
+.confetti-piece:nth-child(even) { animation-duration: 9s; animation-delay: 2s; }
+
+.confetti-piece:nth-child(1) { left: 10%; animation-delay: 0.5s; }
+.confetti-piece:nth-child(2) { left: 20%; animation-delay: 1.5s; }
+.confetti-piece:nth-child(3) { left: 30%; animation-delay: 0s; }
+.confetti-piece:nth-child(4) { left: 40%; animation-delay: 2.5s; }
+.confetti-piece:nth-child(5) { left: 50%; animation-delay: 1s; }
+.confetti-piece:nth-child(6) { left: 60%; animation-delay: 3s; }
+.confetti-piece:nth-child(7) { left: 70%; animation-delay: 0.2s; }
+.confetti-piece:nth-child(8) { left: 80%; animation-delay: 2s; }
+.confetti-piece:nth-child(9) { left: 90%; animation-delay: 1.2s; }
+.confetti-piece:nth-child(10) { left: 45%; animation-delay: 3.5s; }
+
+/* The animation for falling and spinning */
+@keyframes fallAndSpin {
+    to {
+        transform: translateY(110vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+/* --- START: DEFINITIVE STYLES FOR THE FIRST PAGE --- */
+
+/* Unique container for the first page */
+.index-container {
+    background: linear-gradient(135deg, #ffffff 0%, #fff7f9 100%);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+}
+
+.index-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: 3.5em;
+    color: #c2185b;
+    margin-bottom: 10px;
+    text-shadow: 1px 1px 5px rgba(0,0,0,0.05);
+}
+
+.page-wrapper {
+    position: relative;
+    width: 320px;
+    height: 300px;
+    margin: 30px auto 0;
+}
+
+/* Base styles for the envelope, sitting on top */
+.envelope {
+    position: absolute;
+    width: 300px;
+    height: 200px;
+    top: 0;
+    left: 10px;
+    background-color: #f06292;
+    border-radius: 10px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+    z-index: 2;
+    cursor: pointer;
+    /* This transition is ONLY for the hover effect */
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+.envelope .flap {
+    position: absolute; top: 0; width: 100%; height: 50%;
+    background: #ec407a;
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+
+/* This is the hover effect that ONLY applies when the envelope is NOT open */
+.page-wrapper:not(.open) .envelope:hover {
+    transform: translateY(-10px) rotate(3deg);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+}
+
+/* The letter, which starts hidden under the envelope */
+.letter {
+    position: relative;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.25);
+    padding: 30px;
+    width: 85%;
+    min-height: 250px;
+    margin: 0 auto;
+    z-index: 1;
+    /* Starts invisible and scaled down */
+    opacity: 0;
+    transform: scale(0.8);
+    /* Defines its OWN transition for appearing */
+    transition: opacity 0.5s ease-out 0.6s, transform 0.5s ease-out 0.6s;
+}
+
+/* THE FLY-AWAY ANIMATION */
+.page-wrapper.open .envelope {
+    /* Defines a NEW, different transition that overrides the hover one */
+    transition: transform 0.8s ease-in, opacity 0.5s 0.3s ease-out;
+    transform: translateY(-120vh) rotate(-20deg);
+    opacity: 0;
+}
+
+/* The letter becomes visible when the page is open */
+.page-wrapper.open .letter {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* Pulsing instructions text */
+.instructions {
+    animation: pulse 2.5s infinite ease-in-out;
+}
+@keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.05); opacity: 0.7; }
+}
+
+/* --- END: DEFINITIVE STYLES FOR THE FIRST PAGE --- */
+/* --- PAGE TRANSITION ANIMATIONS --- */
+
+/* This style makes every page fade IN on load by default */
+body {
+    animation: fadeInPage 0.7s ease-in-out forwards;
+}
+
+/* This class will be added by JavaScript to make a page fade OUT */
+body.page-fade-out {
+    animation: fadeOutPage 0.5s ease-in-out forwards;
+}
+
+@keyframes fadeInPage {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeOutPage {
+    from {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    to {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+}
